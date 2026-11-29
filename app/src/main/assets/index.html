@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#020817">
+<title>MFS NAV — Cyberpunk</title>
+<style>
+:root{--bg:#020817;--panel:#06152b;--cyan:#00d9ff;--blue:#087bff;--muted:#8fb8d5;--line:#075b91}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:#effaff;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 58%,#07356a 0%,#03152d 48%,#010611 100%)}
+#app{height:100dvh;min-height:420px;padding:10px;display:grid;grid-template-rows:42px 112px 68px minmax(170px,1fr) 92px;gap:8px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #07517b;color:#a8dff5;font-size:clamp(12px,1.2vw,17px)}
+.top strong{color:var(--cyan);letter-spacing:2px}.status{display:flex;gap:18px;align-items:center}
+.hero{display:grid;grid-template-columns:1.05fr 1.45fr .85fr;gap:10px;align-items:stretch}
+.panel{background:linear-gradient(135deg,#071a32eF,#031126f2);border:1px solid var(--line);border-radius:14px;box-shadow:0 0 14px #007bff22,inset 0 0 18px #008cff0b;padding:12px;min-width:0}
+.brand{display:flex;flex-direction:column;justify-content:center}.brand .logo{font-size:clamp(27px,3vw,44px);font-weight:900;font-style:italic;letter-spacing:1px}.brand .logo span{color:var(--cyan)}.tag{color:var(--muted);font-size:clamp(9px,1vw,13px);letter-spacing:2px;margin-top:5px}
+.prayer-main{text-align:center;display:flex;flex-direction:column;justify-content:center}.eyebrow{color:#9acbe4;font-size:clamp(10px,1.1vw,15px);letter-spacing:1px}.nextname{font-size:clamp(20px,2.1vw,30px);font-weight:800;margin:4px}.nexttime{font-size:clamp(31px,3.8vw,54px);font-weight:900;color:var(--cyan);text-shadow:0 0 18px #00cfff88;line-height:1}
+.gps{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.gps .sat{font-size:clamp(22px,3vw,38px)}.gps strong{color:#54ff9b;font-size:clamp(13px,1.4vw,19px)}.gps small{color:var(--muted);margin-top:6px}
+.prayer-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.prayer{border:1px solid #075b91;border-radius:10px;background:#06162c;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:5px}.prayer span{font-size:clamp(10px,1.15vw,15px);color:#a9d9ef}.prayer b{font-size:clamp(14px,1.5vw,21px)}.prayer.active{border-color:var(--cyan);box-shadow:0 0 14px #00cfff66;background:#08264a}
+.main{display:grid;grid-template-columns:1fr 1.1fr .8fr;gap:8px;min-height:0}.clockbox{display:flex;flex-direction:column;justify-content:center}.clock{font-size:clamp(46px,7vw,94px);font-weight:900;letter-spacing:-3px}.date{color:#b5d9ee;font-size:clamp(14px,1.5vw,21px)}.location{margin-top:18px;color:var(--cyan);font-size:clamp(12px,1.25vw,17px)}.map{position:relative;overflow:hidden;background:linear-gradient(145deg,#061a33,#031020);display:flex;align-items:center;justify-content:center;text-align:center}.map:before,.map:after{content:"";position:absolute;width:150%;height:1px;background:#0875a8;transform:rotate(-24deg);box-shadow:0 0 8px #00bfff}.map:after{transform:rotate(28deg);opacity:.6}.map .mapcontent{position:relative;z-index:1}.map .pin{font-size:45px;color:var(--cyan);text-shadow:0 0 18px #00d9ff}.map h2{font-size:clamp(16px,2vw,27px);margin:6px}.map p{color:var(--muted);font-size:clamp(10px,1.1vw,15px)}.speed{display:flex;align-items:center;justify-content:center;flex-direction:column}.dial{width:min(30vw,230px,34vh);aspect-ratio:1;border:8px solid #087bff;border-radius:50%;box-shadow:0 0 20px #00cfff66,inset 0 0 20px #007bff44;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(#08264a,#020817 70%)}.dial b{font-size:clamp(45px,6vw,78px)}.dial span{color:var(--cyan);font-weight:bold}.unit{font-size:12px;color:var(--muted);margin-top:8px}
+.dock{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.appbtn{border:1px solid #08649d;border-radius:13px;background:linear-gradient(145deg,#08264a,#031126);color:#eafaff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:clamp(10px,1.1vw,15px);font-weight:bold;cursor:pointer;box-shadow:0 0 12px #007bff1c}.appbtn:active,.appbtn:focus{outline:2px solid var(--cyan);background:#0a315b}.ico{font-size:clamp(22px,3vw,37px)}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#08264a;border:1px solid var(--cyan);padding:12px 18px;border-radius:12px;display:none;z-index:9;text-align:center;max-width:90vw}
+@media(max-width:700px){#app{grid-template-rows:34px 90px 58px minmax(150px,1fr) 76px;padding:6px;gap:5px}.hero{grid-template-columns:.9fr 1.3fr .75fr;gap:5px}.panel{padding:7px}.main{grid-template-columns:.9fr 1fr .75fr;gap:5px}.dock{gap:5px}.appbtn{border-radius:8px}.status{gap:8px}.dial{border-width:5px}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div class="top"><strong>MFS NAV</strong><div class="status"><span>◈ Bluetooth</span><span>⌖ GPS</span><span>◖ Audio</span><b id="topclock">--:--</b></div></div>
+ <section class="hero">
+  <div class="panel brand"><div class="logo">MFS <span>NAV</span></div><div class="tag">SMART DRIVE • SMART LIFE</div></div>
+  <div class="panel prayer-main"><div class="eyebrow">WAKTU SOLAT MALAYSIA · SET LOKASI UNTUK DATA TEPAT</div><div class="nextname" id="nextname">WAKTU SOLAT</div><div class="nexttime" id="nexttime">--:--</div></div>
+  <div class="panel gps"><div class="sat">⌖</div><strong id="gpsstatus">GPS BELUM AKTIF</strong><small id="gpsdetail">Tekan Navigation untuk cuba GPS</small></div>
+ </section>
+ <section class="prayer-row">
+  <div class="prayer"><span>Subuh</span><b>--:--</b></div><div class="prayer"><span>Zohor</span><b>--:--</b></div><div class="prayer active"><span>Asar</span><b>--:--</b></div><div class="prayer"><span>Maghrib</span><b>--:--</b></div><div class="prayer"><span>Isyak</span><b>--:--</b></div>
+ </section>
+ <section class="main">
+  <div class="panel clockbox"><div class="clock" id="clock">--:--</div><div class="date" id="date">Memuatkan tarikh…</div><div class="location" id="location">⌖ Lokasi belum ditetapkan</div></div>
+  <div class="panel map"><div class="mapcontent"><div class="pin">⌖</div><h2>MFS NAVIGATION</h2><p>Peta dan panduan GPS akan disambungkan dalam versi seterusnya</p></div></div>
+  <div class="panel speed"><div class="dial"><b id="speed">0</b><span>km/h</span></div><div class="unit">KELAJUAN GPS · DEMO</div></div>
+ </section>
+ <nav class="dock">
+  <button class="appbtn" onclick="gps()"><div class="ico">➤</div>Navigation</button>
+  <button class="appbtn" onclick="notice('Music akan dibuka melalui aplikasi muzik asal player.')"><div class="ico">♫</div>Music</button>
+  <button class="appbtn" onclick="notice('Bluetooth: gunakan sambungan Bluetooth asal player.')"><div class="ico">☎</div>Bluetooth</button>
+  <button class="appbtn" onclick="notice('Anda berada di Home MFS NAV.')"><div class="ico">⌂</div>Home</button>
+  <button class="appbtn" onclick="notice('Menu Apps akan disambungkan kepada aplikasi Android dalam versi APK.')"><div class="ico">▦</div>Apps</button>
+  <button class="appbtn" onclick="notice('Vehicle Info: integrasi data kenderaan belum disambungkan.')"><div class="ico">🚘</div>Vehicle Info</button>
+ </nav>
+</div>
+<div id="toast"></div>
+<script>
+function tick(){const d=new Date();const t=d.toLocaleTimeString('ms-MY',{hour:'2-digit',minute:'2-digit',hour12:false});document.getElementById('clock').textContent=t;document.getElementById('topclock').textContent=t;document.getElementById('date').textContent=d.toLocaleDateString('ms-MY',{weekday:'long',day:'numeric',month:'short',year:'numeric'});}
+tick();setInterval(tick,1000);
+function notice(s){const e=document.getElementById('toast');e.textContent=s;e.style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>e.style.display='none',3000);}
+function gps(){if(!navigator.geolocation){notice('GPS tidak disokong oleh browser ini.');return;}document.getElementById('gpsstatus').textContent='MENCARI GPS…';navigator.geolocation.getCurrentPosition(p=>{const lat=p.coords.latitude.toFixed(4),lon=p.coords.longitude.toFixed(4);document.getElementById('gpsstatus').textContent='GPS DIKESAN';document.getElementById('gpsdetail').textContent='Ketepatan ±'+Math.round(p.coords.accuracy)+' m';document.getElementById('location').textContent='⌖ '+lat+', '+lon;notice('Lokasi GPS berjaya dibaca. Peta belum disambungkan.');},e=>{document.getElementById('gpsstatus').textContent='GPS TIDAK AKTIF';document.getElementById('gpsdetail').textContent='Benarkan akses lokasi dalam browser';notice('Tak dapat akses GPS. Semak permission lokasi.');},{enableHighAccuracy:true,timeout:12000,maximumAge:5000});}
+</script>
+</body></html>
